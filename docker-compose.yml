@@ -88,6 +88,21 @@ services:
       timeout: 3s
       retries: 10
 
+  # WebSockets for live calendars (Lab 13). The browser connects to localhost:8080.
+  reverb:
+    image: tempah-app
+    restart: unless-stopped
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+    ports:
+      - "${FORWARD_REVERB_PORT:-8080}:8080"
+    volumes:
+      - .:/app
+    environment:
+      DB_HOST: postgres
+      REDIS_HOST: redis
+    depends_on:
+      - app
+
   # Day 3 onward. Uncomment when the course gets there.
   reverb:
     image: tempah-app
@@ -108,6 +123,9 @@ services:
   #     DB_HOST: postgres
   #     REDIS_HOST: redis
   #     CALENDAR_URL: http://calendar:8089
+  #     MAIL_MAILER: smtp
+  #     MAIL_HOST: mailpit
+  #     MAIL_PORT: 1025
 
   # Optional. No lab depends on it.
   # Uncomment, then set MAIL_MAILER=smtp, MAIL_HOST=mailpit, MAIL_PORT=1025.
