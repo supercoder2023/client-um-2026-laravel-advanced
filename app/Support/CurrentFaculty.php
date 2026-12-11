@@ -5,16 +5,11 @@ namespace App\Support;
 use App\Models\Tenant;
 use Illuminate\Support\Facades\Auth;
 
-/**
- * The faculty the signed-in user belongs to. Shared with every view as $faculty.
- */
 class CurrentFaculty
 {
-    protected ?Tenant $tenant = null;
-
     public function get(): ?Tenant
     {
-        return $this->tenant ??= Auth::user()?->tenant;
+        return Tenant::current() ?? Auth::user()?->tenant;
     }
 
     public function id(): ?int

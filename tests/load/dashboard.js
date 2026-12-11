@@ -1,7 +1,7 @@
 import http from 'k6/http';
 import { check } from 'k6';
 
-export const options = { vus: 5, duration: '20s' };
+export const options = { vus: 25, duration: '20s' };
 const BASE = __ENV.BASE || 'http://host.docker.internal:8000';
 
 export function setup() {
