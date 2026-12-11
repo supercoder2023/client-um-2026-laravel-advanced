@@ -1,64 +1,38 @@
 <?php
 
-
-
 namespace App\Http\Controllers\Admin;
 
-
-
 use App\Http\Controllers\Controller;
-
 use App\Models\Booking;
-
 use Illuminate\Http\Request;
-
 use Illuminate\Support\Facades\Cache;
-
 use Illuminate\Support\Facades\DB;
-
 use Illuminate\View\View;
 
-
-
 class DashboardController extends Controller
-
 {
-
     public function __invoke(Request $request): View
-
     {
 
         $tenantId = $request->user()->tenant_id;
 
         $weekStart = now()->startOfWeek();
 
-
-
         $stats = Cache::remember(Booking::dashboardCacheKey($tenantId), now()->addMinutes(10), fn () => $this->stats($tenantId));
-
-
 
         return view('admin.dashboard', compact('stats', 'weekStart'));
 
     }
 
-
-
     /**
-
      * @return array<string, mixed>
-
      */
-
     private function stats(int $tenantId): array
-
     {
 
         $weekStart = now()->startOfWeek();
 
         $weekEnd = now()->endOfWeek();
-
-
 
         $thisWeek = Booking::where('tenant_id', $tenantId)
 
@@ -66,15 +40,11 @@ class DashboardController extends Controller
 
             ->whereBetween('starts_at', [$weekStart, $weekEnd]);
 
-
-
         $decided = Booking::where('tenant_id', $tenantId)
 
             ->whereIn('status', ['approved', 'rejected'])
 
             ->where('starts_at', '>=', now()->subDays(30));
-
-
 
         return [
 
@@ -135,5 +105,4 @@ class DashboardController extends Controller
         ];
 
     }
-
 }
