@@ -24,12 +24,11 @@ services:
       REDIS_HOST: redis
       REDIS_PORT: 6379
       CALENDAR_URL: http://calendar:8089
-      # Mail goes to Mailpit: open http://localhost:8025 to read it.
       MAIL_MAILER: smtp
       MAIL_HOST: mailpit
       MAIL_PORT: 1025
-      # Inside Docker the app reaches Reverb by its service name; the browser still uses localhost.
       REVERB_HOST: reverb
+
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8000/up"]
       interval: 10s
@@ -104,7 +103,6 @@ services:
     depends_on:
       - app
 
-  # Day 3 onward. Uncomment when the course gets there.
   # horizon:
   #   image: tempah-app
   #   command: php artisan horizon
@@ -118,12 +116,13 @@ services:
   #     MAIL_HOST: mailpit
   #     MAIL_PORT: 1025
 
-  # Catches every email the app sends. Read them at http://localhost:8025.
+  # Optional. No lab depends on it.
+  # Uncomment, then set MAIL_MAILER=smtp, MAIL_HOST=mailpit, MAIL_PORT=1025.
   mailpit:
-    image: axllent/mailpit
-    ports:
-      - "${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025"
-      - "${FORWARD_MAILPIT_PORT:-1025}:1025"
+     image: axllent/mailpit
+     ports:
+       - "${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025"
+       - "${FORWARD_MAILPIT_PORT:-1025}:1025"
 
 volumes:
   postgres-data:
